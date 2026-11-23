@@ -1,5 +1,6 @@
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { LABELS } from "@/components/tags/tags";
+import { localePath } from "@/i18n/paths";
 import { translations } from "@/i18n/translations";
 import type { Locale } from "@/server/core/domain/locale-rules";
 import { SKILLS } from "./skills-data";
@@ -23,7 +24,7 @@ function Skills({ locale }: SkillsProps) {
               <li key={tag}>
                 {/* each icon opens the explore page filtered by that tag */}
                 <TrackedLink
-                  href={`/${locale}/explore?tags=${tag}`}
+                  href={`${localePath(locale, "/explore")}?tags=${tag}`}
                   event={{ type: "tag", tag, origin: "home_icon" }}
                   className="block rounded-lg p-1 transition-colors hover:bg-white/10"
                 >

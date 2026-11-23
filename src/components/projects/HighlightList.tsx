@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TagList } from "@/components/tags/TagList";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/server/core/domain/locale-rules";
 import type { Project } from "@/server/core/domain/project-types";
 
@@ -17,7 +18,7 @@ function HighlightList({ projects, locale }: HighlightListProps) {
   return (
     <ul className="space-y-12">
       {projects.map(({ slug, kind, name, short, image, tags }) => {
-        const href = `/${locale}/${SECTION[kind]}/${slug}`;
+        const href = localePath(locale, `/${SECTION[kind]}/${slug}`);
 
         return (
           <li

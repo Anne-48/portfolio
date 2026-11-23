@@ -16,7 +16,7 @@ function GlobalNotFound() {
           <h1 className="h1">404</h1>
           <p>Página não encontrada. / Page not found.</p>
           <p>
-            <a href="/pt" className="link">
+            <a href="/" className="link">
               Início
             </a>{" "}
             ·{" "}

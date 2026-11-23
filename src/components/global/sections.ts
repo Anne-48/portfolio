@@ -1,4 +1,4 @@
-import type { Locale } from "@/server/core/domain/locale-rules";
+import { splitPath } from "@/i18n/paths";
 
 // sections of the site: each one has a tab and its sheet has the same color
 const SECTIONS = [
@@ -12,9 +12,9 @@ const SECTIONS = [
 
 type Section = (typeof SECTIONS)[number];
 
-// section of a url like /pt/projects/d48, pages without a tab (credits) have none
-function findSection(pathname: string, locale: Locale): Section | undefined {
-  const rest = pathname.slice(`/${locale}`.length);
+// section of a url like /en/projects/d48, pages without a tab (credits) have none
+function findSection(pathname: string): Section | undefined {
+  const { path: rest } = splitPath(pathname);
 
   return SECTIONS.find(section =>
     section.path === ""

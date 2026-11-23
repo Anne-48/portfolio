@@ -1,4 +1,5 @@
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/server/core/domain/locale-rules";
 import { LABELS, type IconTag } from "./tags";
 
@@ -17,7 +18,7 @@ function TagList({ tags, locale }: TagListProps) {
         <li key={tag}>
           {/* z-10 keeps the tag above the stretched link of a card, so it is clickable on its own */}
           <TrackedLink
-            href={`/${locale}/explore?tags=${tag}`}
+            href={`${localePath(locale, "/explore")}?tags=${tag}`}
             event={{ type: "tag", tag, origin: "project_card" }}
             aria-label={LABELS[tag]}
             className="group relative z-10 block rounded-md"

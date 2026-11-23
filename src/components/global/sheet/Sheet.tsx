@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/server/core/domain/locale-rules";
 import { SECTIONS, findSection } from "../sections";
 
@@ -13,7 +14,7 @@ type SheetProps = {
 // the page itself: its color follows the active tab
 function Sheet({ locale, children }: SheetProps) {
   const pathname = usePathname();
-  const color = (findSection(pathname, locale) ?? SECTIONS[0]).color;
+  const color = (findSection(pathname) ?? SECTIONS[0]).color;
 
   return (
     <main
@@ -21,7 +22,7 @@ function Sheet({ locale, children }: SheetProps) {
     >
       {children}
       <Link
-        href={`/${locale}`}
+        href={localePath(locale)}
         className="absolute right-4 bottom-4 rounded-md border border-ink bg-white/60 px-2 py-0.5 text-sm"
       >
         Anne48

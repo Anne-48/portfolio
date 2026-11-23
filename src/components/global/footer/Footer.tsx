@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { localePath } from "@/i18n/paths";
 import { translations } from "@/i18n/translations";
 import type { Locale } from "@/server/core/domain/locale-rules";
 import { EMAIL, GITHUB, LINKEDIN } from "../links";
@@ -42,7 +43,7 @@ function Footer({ locale }: FooterProps) {
       {/* the credits are a legal note, so they get their own smaller line */}
       <p className="text-xs">
         <Link
-          href={`/${locale}/credits`}
+          href={localePath(locale, "/credits")}
           className="underline-offset-4 hover:underline"
         >
           {t.credits}

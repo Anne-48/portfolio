@@ -86,7 +86,7 @@ const pt = {
   },
   contact: {
     title: "Contato",
-    subtitle: "Me envie uma mensagem",
+    subtitle: "Me envie uma mensagem!",
     name: "Nome",
     email: "E-mail",
     message: "Mensagem",
@@ -199,7 +199,7 @@ const en: Translations = {
   },
   contact: {
     title: "Contact",
-    subtitle: "Send me a message",
+    subtitle: "Send me a message!",
     name: "Name",
     email: "Email",
     message: "Message",

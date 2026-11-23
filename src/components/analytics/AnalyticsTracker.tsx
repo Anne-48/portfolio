@@ -6,7 +6,7 @@ import {
   trackPageView,
   trackVisitSource,
 } from "@/app/[locale]/analytics/analytics";
-import { isLocale } from "@/server/core/domain/locale-rules";
+import { splitPath } from "@/i18n/paths";
 import { pickVisitSource } from "./visit-source";
 
 // the source is sent once per tab, not on every page
@@ -36,12 +36,11 @@ function isFirstVisitInTab(): boolean {
 function AnalyticsTracker() {
   const pathname = usePathname();
 
-  // every route change is a page view, /pt/projects/d48 becomes /projects/d48
+  // every route change is a page view, /en/projects/d48 becomes /projects/d48
   useEffect(() => {
-    const [, locale = "", ...rest] = pathname.split("/");
-    if (!isLocale(locale)) return;
+    const { locale, path } = splitPath(pathname);
 
-    trackPageView(`/${rest.join("/")}`, locale).catch(() => {});
+    trackPageView(path === "" ? "/" : path, locale).catch(() => {});
   }, [pathname]);
 
   useEffect(() => {

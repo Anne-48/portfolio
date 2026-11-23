@@ -1,6 +1,10 @@
 // tests/server/core/domain/locale-rules.test.ts
 import { describe, expect, it } from "vitest";
-import { isLocale } from "@/server/core/domain/locale-rules";
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  isLocale,
+} from "@/server/core/domain/locale-rules";
 
 describe("isLocale", () => {
   it("accepts the supported locales", () => {
@@ -12,5 +16,11 @@ describe("isLocale", () => {
     expect(isLocale("es")).toBe(false);
     expect(isLocale("PT")).toBe(false);
     expect(isLocale("")).toBe(false);
+  });
+});
+
+describe("DEFAULT_LOCALE", () => {
+  it("is one of the supported locales", () => {
+    expect(LOCALES).toContain(DEFAULT_LOCALE);
   });
 });

@@ -30,7 +30,6 @@ type ProjectRow = {
 };
 
 // columns and joins shared by every project query
-// columns and joins shared by every project query
 const BASE = `
   SELECT
     p.slug,

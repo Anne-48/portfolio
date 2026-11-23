@@ -5,6 +5,7 @@ import { GITHUB, LINKEDIN } from "@/components/global/links";
 import { HighlightList } from "@/components/projects/HighlightList";
 import { Skills } from "@/components/skills/Skills";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { localePath } from "@/i18n/paths";
 import { SITE_URL, pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { projectRepository } from "@/server/container";
@@ -106,7 +107,7 @@ async function HomePage({ params }: HomePageProps) {
         </section>
       )}
       <div className="-mb-12 flex justify-end">
-        <Link href={`/${locale}/contact`} className="btn">
+        <Link href={localePath(locale, "/contact")} className="btn">
           {t.cta}
         </Link>
       </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { localePath, splitPath } from "@/i18n/paths";
 import { LOCALES, type Locale } from "@/server/core/domain/locale-rules";
 
 type LocaleSwitchProps = { locale: Locale };
@@ -14,8 +15,8 @@ function LocaleSwitch({ locale }: LocaleSwitchProps) {
   const pathname = usePathname();
   const other = LOCALES.find(item => item !== locale) ?? locale;
 
-  // pathname always starts with the current locale, like /pt/projects
-  const href = pathname.replace(`/${locale}`, `/${other}`);
+  // same page in the other language, /projects becomes /en/projects and back
+  const href = localePath(other, splitPath(pathname).path);
 
   return (
     <Link

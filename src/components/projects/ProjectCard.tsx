@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TagList } from "@/components/tags/TagList";
+import { localePath } from "@/i18n/paths";
 import type { Locale } from "@/server/core/domain/locale-rules";
 import type { Project } from "@/server/core/domain/project-types";
 
@@ -30,7 +31,7 @@ function ProjectCard({ project, locale }: ProjectCardProps) {
       )}
       <h3 className="h3">
         <Link
-          href={`/${locale}/${SECTION[kind]}/${slug}`}
+          href={localePath(locale, `/${SECTION[kind]}/${slug}`)}
           className="link after:absolute after:inset-0 after:rounded-lg"
         >
           {name}

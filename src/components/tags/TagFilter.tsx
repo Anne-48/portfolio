@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LABELS, type IconTag } from "@/components/tags/tags";
+import { localePath } from "@/i18n/paths";
 import { translations } from "@/i18n/translations";
 import type { Locale } from "@/server/core/domain/locale-rules";
 import type {
@@ -32,7 +33,7 @@ function exploreHref(
   if (kind !== null) params.set("kind", kind);
 
   const query = params.toString();
-  return `/${locale}/explore${query ? `?${query}` : ""}`;
+  return `${localePath(locale, "/explore")}${query ? `?${query}` : ""}`;
 }
 
 function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
@@ -127,7 +128,10 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
           >
             {t.explore.and}
           </Link>
-          <Link href={`/${locale}/explore`} className="py-1.5 text-muted">
+          <Link
+            href={localePath(locale, "/explore")}
+            className="py-1.5 text-muted"
+          >
             {t.explore.clear}
           </Link>
         </div>

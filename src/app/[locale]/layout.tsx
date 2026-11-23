@@ -40,7 +40,9 @@ async function generateMetadata({
       type: "website",
       siteName: name,
       locale: locale === "pt" ? "pt_BR" : "en_US",
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
