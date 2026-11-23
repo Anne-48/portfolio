@@ -28,7 +28,7 @@ const pt = {
   skills: {
     title: "Tech Stack",
     groups: {
-      languages: "Langs",
+      languages: "Linguagens",
       frameworks: "Frameworks",
       database: "Databases",
       infra: "Infra & DevOps",
@@ -141,7 +141,7 @@ const en: Translations = {
   skills: {
     title: "Tech Stack",
     groups: {
-      languages: "Langs",
+      languages: "Languages",
       frameworks: "Frameworks",
       database: "Databases",
       infra: "Infra & DevOps",
