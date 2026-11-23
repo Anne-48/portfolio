@@ -76,10 +76,11 @@ const pt = {
   about: {
     title: "Sobre",
     paragraphs: [
-      "Me chamo Anne Szczypior Pinheiro Lima, moro atualmente em Curitiba, Paraná.",
+      "Me chamo Anne Szczypior Pinheiro Lima, online eu utilizo a tag Anne48 ou Anne-48. Moro atualmente em Curitiba, Paraná.",
       "Estou em transição de carreira para a área de TI desde o início de 2026, depois de mais de 10 anos trabalhando na área administrativa.",
       "Sou estudante de Análise e Desenvolvimento de Sistemas na Faculdade Senac Portão, em Curitiba, com previsão de conclusão em julho de 2028.",
-      "Estou em busca de trabalho como Desenvolvedora Backend. É onde me sinto mais confortável, mas gosto de construir o produto inteiro.",
+      "Estou em busca de trabalho como desenvolvedora backend. É onde me sinto mais confortável, mas gosto de construir o produto inteiro.",
+      "Sou completamente apaixonada por resolver problemas de arquitetura e infraestrutura, principalmente quando envolve bancos de dados, segurança e deploy. Em contrapartida, não me empolgo tanto com design visual ¯\\_(ツ)_/¯",
       "Este portfólio usa TypeScript com arquitetura hexagonal. Também estão nos planos estudos e projetos em Java com Spring Boot.",
     ],
   },
@@ -188,10 +189,11 @@ const en: Translations = {
   about: {
     title: "About",
     paragraphs: [
-      "My name is Anne Szczypior Pinheiro Lima, and I currently live in Curitiba, Paraná, Brazil.",
+      "My name is Anne Szczypior Pinheiro Lima, and online I go by Anne48 or Anne-48. I currently live in Curitiba, Paraná, Brazil.",
       "I have been transitioning into tech since early 2026, after more than 10 years working in administration.",
       "I study Systems Analysis and Development at Faculdade Senac Portão in Curitiba, and I expect to graduate in July 2028.",
-      "I am looking for work as a Backend Developer. It is where I feel most at home, but I like building the whole product.",
+      "I am looking for work as a backend developer. It is where I feel most at home, but I like building the whole product. ",
+      "I am really passionate about solving architecture and infrastructure problems, especially when it involves databases, security and deployment. In contrast, I'm not that keen on visual design ¯\\_(ツ)_/¯",
       "This portfolio uses TypeScript with hexagonal architecture. Studies and projects in Java with Spring Boot are also planned.",
     ],
   },

@@ -25,9 +25,9 @@ async function AboutPage({ params }: AboutPageProps) {
   const t = translations[locale].about;
 
   return (
-    <section className="space-y-6">
+    <section className="mx-auto max-w-xl space-y-6">
       <h1 className="h1">{t.title}</h1>
-      <div className="max-w-2xl space-y-4">
+      <div className="space-y-6">
         {t.paragraphs.map(text => (
           <p key={text}>{text}</p>
         ))}
