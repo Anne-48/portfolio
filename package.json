@@ -15,7 +15,7 @@
     "check:tags": "bash scripts/check-tags.sh",
     "smoke": "bash scripts/smoke-urls.sh",
     "testcheck": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:envs && pnpm check:svgs && pnpm check:tags",
-    "build:host": "pnpm seed && next build"
+    "build:host": "pnpm check:envs seed && next build"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1175.0",

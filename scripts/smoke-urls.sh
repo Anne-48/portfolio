@@ -83,6 +83,7 @@ check 200 /tags/go.svg
 check 200 /apple-icon.png
 check 200 /favicon.ico
 check 200 /icon.svg
+check 200 /opengraph-image.png
 check 200 /robots.txt
 check 200 /sitemap.xml
 
