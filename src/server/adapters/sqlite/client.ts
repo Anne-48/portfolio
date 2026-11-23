@@ -1,12 +1,10 @@
 import "server-only";
-import Database from "better-sqlite3";
+import { DatabaseSync } from "node:sqlite";
 
 // the site only reads, the seed writes
-function openReadonly(): Database.Database {
-  return new Database("data/portfolio.db", {
-    readonly: true,
-    fileMustExist: true,
-  });
+// node:sqlite comes with node, so there is no native module to build on the host
+function openReadonly(): DatabaseSync {
+  return new DatabaseSync("data/portfolio.db", { readOnly: true });
 }
 
 export { openReadonly };

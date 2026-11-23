@@ -1,4 +1,4 @@
-import type Database from "better-sqlite3";
+import type { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { LOCALES } from "@/server/core/domain/locale-rules";
 import type { SeedProject } from "./seed-types";
@@ -10,8 +10,8 @@ const SCHEMA = readFileSync(
 
 // creates the tables and writes the projects into a new db, inserts in one transaction
 // returns how many projects were written
-function seedDatabase(db: Database.Database, projects: SeedProject[]): number {
-  db.pragma("foreign_keys = ON");
+function seedDatabase(db: DatabaseSync, projects: SeedProject[]): number {
+  db.exec("PRAGMA foreign_keys = ON");
   // the tables must exist before the prepares below
   db.exec(SCHEMA);
 
@@ -56,7 +56,9 @@ function seedDatabase(db: Database.Database, projects: SeedProject[]): number {
     INSERT INTO project_tags (project_slug, tag_id, position) VALUES (?, ?, ?)
   `);
 
-  db.transaction(() => {
+  // node:sqlite has no transaction helper, so it is begin, commit or rollback
+  db.exec("BEGIN");
+  try {
     for (const project of projects) {
       insertProject.run({
         slug: project.slug,
@@ -114,7 +116,11 @@ function seedDatabase(db: Database.Database, projects: SeedProject[]): number {
         linkTag.run(project.slug, id, position);
       }
     }
-  })();
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
 
   return projects.length;
 }

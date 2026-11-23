@@ -1,5 +1,5 @@
-import Database from "better-sqlite3";
 import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 import { loadProjects } from "./source-dynamodb";
 import { seedDatabase } from "./seeder";
 
@@ -16,7 +16,7 @@ async function main() {
   mkdirSync("data", { recursive: true });
   rmSync(DB_PATH, { force: true });
 
-  const db = new Database(DB_PATH);
+  const db = new DatabaseSync(DB_PATH);
   try {
     console.log(`seed ok: ${seedDatabase(db, projects)} projects`);
   } finally {

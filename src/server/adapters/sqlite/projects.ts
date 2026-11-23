@@ -1,5 +1,5 @@
 import "server-only";
-import type Database from "better-sqlite3";
+import type { DatabaseSync } from "node:sqlite";
 import type { ProjectRepository } from "@/server/ports/projects";
 import type {
   Project,
@@ -119,7 +119,7 @@ class SqliteProjectRepository implements ProjectRepository {
   private readonly selectExists;
 
   // receives the db, so tests can use an in-memory one
-  constructor(db: Database.Database) {
+  constructor(db: DatabaseSync) {
     this.selectByKind = db.prepare(`
       ${BASE}
       WHERE p.kind = @kind
