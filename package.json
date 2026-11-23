@@ -1,0 +1,47 @@
+{
+  "name": "portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "test": "vitest run",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "seed": "tsx src/server/adapters/sqlite/seed/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "check:envs": "bash scripts/check-envs.sh",
+    "check:svgs": "bash scripts/check-svgs.sh",
+    "check:tags": "bash scripts/check-tags.sh",
+    "smoke": "bash scripts/smoke-urls.sh",
+    "testcheck": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:envs && pnpm check:svgs && pnpm check:tags"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1175.0",
+    "@aws-sdk/lib-dynamodb": "^3.1175.0",
+    "@fontsource/ubuntu": "^5.3.0",
+    "@fontsource/ubuntu-mono": "^5.3.0",
+    "better-sqlite3": "^13.2.0",
+    "mysql2": "^3.24.6",
+    "next": "16.4.6",
+    "nodemailer": "^10.6.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.1"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
