@@ -1,0 +1,76 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { GITHUB, LINKEDIN } from "@/components/global/links";
+import { HighlightList } from "@/components/projects/HighlightList";
+import { Skills } from "@/components/skills/Skills";
+import { translations } from "@/i18n/translations";
+import { projectRepository } from "@/server/container";
+import { isLocale } from "@/server/core/domain/locale-rules";
+import type { Project } from "@/server/core/domain/project-types";
+
+type HomePageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+// slugs of the projects shown in the highlights, in this order
+const HIGHLIGHTS = ["d48", "nativas"];
+
+// line that divides each section from the one before it
+const DIVIDER = "border-t border-white/15 pt-12";
+
+async function HomePage({ params }: HomePageProps) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+
+  const t = translations[locale].home;
+  // a slug that does not exist is skipped
+  const highlights = HIGHLIGHTS.map(slug =>
+    projectRepository.findBySlug(slug, locale),
+  ).filter((project): project is Project => project !== null);
+
+  return (
+    <>
+      <header className="space-y-6">
+        <div className="space-y-1">
+          <h1 className="h1 sm:text-4xl">{t.title}</h1>
+        </div>
+        <p className="max-w-2xl">{t.subtitle}</p>
+        <p className="text-sm text-muted">
+          {t.also}
+          <a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link ml-3 text-ink"
+          >
+            github
+          </a>
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link ml-3 text-ink"
+          >
+            linkedin
+          </a>
+        </p>
+      </header>
+      <div className={DIVIDER}>
+        <Skills locale={locale} />
+      </div>
+      {highlights.length > 0 && (
+        <section className={`space-y-6 ${DIVIDER}`}>
+          <h2 className="h2">{t.highlights}</h2>
+          <HighlightList projects={highlights} locale={locale} />
+        </section>
+      )}
+      <div className="-mb-12 flex justify-end">
+        <Link href={`/${locale}/contact`} className="btn">
+          {t.cta}
+        </Link>
+      </div>
+    </>
+  );
+}
+
+export default HomePage;
