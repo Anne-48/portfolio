@@ -14,7 +14,7 @@ function Footer({ locale }: FooterProps) {
     <footer className="mt-16 space-y-4 border-t border-line pt-6 text-sm text-muted">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-lg">
         <p>{t.madeBy}</p>
-        <ul className="flex gap-6">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
           <li>
             <TrackedLink
               href={GITHUB}
