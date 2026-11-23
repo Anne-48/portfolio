@@ -50,6 +50,7 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
         <span className="text-muted">{t.explore.kind}</span>
         {kinds.map(option => (
           <Link
+            scroll={false}
             key={option.label}
             href={exploreHref(locale, selected, match, option.value)}
             aria-current={kind === option.value ? "true" : undefined}
@@ -73,6 +74,7 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
           return (
             <li key={name}>
               <Link
+                scroll={false}
                 href={exploreHref(locale, next, match, kind)}
                 aria-current={isSelected ? "true" : undefined}
                 aria-label={`${LABELS[tag]} (${total})`}
@@ -115,6 +117,7 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
           <span className="text-muted">{t.explore.match}</span>
           <Link
+            scroll={false}
             href={exploreHref(locale, selected, "or", kind)}
             aria-current={match === "or" ? "true" : undefined}
             className={`py-1.5 ${match === "or" ? ACTIVE : ""}`}
@@ -122,6 +125,7 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
             {t.explore.or}
           </Link>
           <Link
+            scroll={false}
             href={exploreHref(locale, selected, "and", kind)}
             aria-current={match === "and" ? "true" : undefined}
             className={`py-1.5 ${match === "and" ? ACTIVE : ""}`}
@@ -129,6 +133,7 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
             {t.explore.and}
           </Link>
           <Link
+            scroll={false}
             href={localePath(locale, "/explore")}
             className="py-1.5 text-muted"
           >
