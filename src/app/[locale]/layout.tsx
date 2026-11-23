@@ -8,6 +8,7 @@ import { Footer } from "@/components/global/footer/Footer";
 import { Header } from "@/components/global/header/Header";
 import { ScrollToTop } from "@/components/global/ScrollToTop";
 import { translations } from "@/i18n/translations";
+import { SITE_URL } from "@/i18n/seo";
 import { LOCALES, isLocale } from "@/server/core/domain/locale-rules";
 
 type LayoutProps = {
@@ -31,7 +32,16 @@ async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const { name, description } = translations[locale].meta;
-  return { title: { default: name, template: `%s | ${name}` }, description };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: name, template: `%s | ${name}` },
+    description,
+    openGraph: {
+      type: "website",
+      siteName: name,
+      locale: locale === "pt" ? "pt_BR" : "en_US",
+    },
+  };
 }
 
 async function RootLayout({ children, params }: LayoutProps) {
