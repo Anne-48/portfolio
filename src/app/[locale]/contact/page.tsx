@@ -15,7 +15,10 @@ async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
 
-  return { title: translations[locale].contact.title };
+  return {
+    title: translations[locale].contact.title,
+    alternates: pageAlternates(locale, "/contact"),
+  };
 }
 
 async function ContactPage({ params }: ContactPageProps) {

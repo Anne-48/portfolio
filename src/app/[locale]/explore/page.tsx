@@ -66,7 +66,10 @@ async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
 
-  return { title: translations[locale].explore.title };
+  return {
+    title: translations[locale].explore.title,
+    alternates: pageAlternates(locale, "/explore"),
+  };
 }
 
 async function ExplorePage({ params, searchParams }: ExplorePageProps) {

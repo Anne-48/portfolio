@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectRowByStatus } from "@/components/projects/ProjectRowByStatus";
+import { pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { projectRepository } from "@/server/container";
 import { isLocale } from "@/server/core/domain/locale-rules";
@@ -15,7 +16,10 @@ async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
 
-  return { title: translations[locale].projects.title };
+  return {
+    title: translations[locale].projects.title,
+    alternates: pageAlternates(locale, "/projects"),
+  };
 }
 
 async function ProjectsPage({ params }: ProjectsPageProps) {

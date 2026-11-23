@@ -50,7 +50,10 @@ async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
 
-  return { title: translations[locale].credits.title };
+  return {
+    title: translations[locale].credits.title,
+    alternates: pageAlternates(locale, "/credits"),
+  };
 }
 
 async function CreditsPage({ params }: CreditsPageProps) {

@@ -37,7 +37,7 @@ function ProjectCard({ project, locale }: ProjectCardProps) {
         </Link>
       </h3>
       <p className="text-sm text-ink/80">{short}</p>
-      <TagList tags={tags} />
+      <TagList tags={tags} locale={locale} />
     </article>
   );
 }

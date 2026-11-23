@@ -16,7 +16,10 @@ async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
 
-  return { title: translations[locale].sideQuests.title };
+  return {
+    title: translations[locale].sideQuests.title,
+    alternates: pageAlternates(locale, "/side-quests"),
+  };
 }
 
 async function SideQuestsPage({ params }: SideQuestsPageProps) {

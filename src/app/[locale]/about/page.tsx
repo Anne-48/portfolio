@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { isLocale } from "@/server/core/domain/locale-rules";
 
@@ -11,7 +12,10 @@ async function generateMetadata({ params }: AboutPageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
 
-  return { title: translations[locale].about.title };
+  return {
+    title: translations[locale].about.title,
+    alternates: pageAlternates(locale, "/about"),
+  };
 }
 
 async function AboutPage({ params }: AboutPageProps) {

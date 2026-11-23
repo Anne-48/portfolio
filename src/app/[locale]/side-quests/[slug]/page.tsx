@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetails } from "@/components/projects/ProjectDetails";
+import { pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { projectRepository } from "@/server/container";
 import { LOCALES, isLocale } from "@/server/core/domain/locale-rules";
@@ -35,7 +36,12 @@ async function generateMetadata({
   const found = await getProject(params);
   if (found === null) return {};
 
-  return { title: found.project.name, description: found.project.short };
+  const { locale, project } = found;
+  return {
+    title: project.name,
+    description: project.short,
+    alternates: pageAlternates(locale, `/side-quests/${project.slug}`),
+  };
 }
 
 async function SideQuestPage({ params }: SideQuestPageProps) {
@@ -46,6 +52,7 @@ async function SideQuestPage({ params }: SideQuestPageProps) {
     <ProjectDetails
       project={found.project}
       labels={translations[found.locale].project}
+      locale={found.locale}
     />
   );
 }

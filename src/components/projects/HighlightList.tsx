@@ -47,7 +47,7 @@ function HighlightList({ projects, locale }: HighlightListProps) {
                 </Link>
               </h3>
               <p className="text-ink/80">{short}</p>
-              <TagList tags={tags} />
+              <TagList tags={tags} locale={locale} />
             </div>
           </li>
         );

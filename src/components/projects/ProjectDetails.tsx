@@ -7,6 +7,7 @@ import type {
   StackItem,
   StackLayer,
 } from "@/server/core/domain/project-types";
+import type { Locale } from "@/server/core/domain/locale-rules";
 
 type Labels = {
   status: Record<ProjectStatus, string>;
@@ -21,6 +22,7 @@ type Labels = {
 type Props = {
   project: Project;
   labels: Labels;
+  locale: Locale;
 };
 
 // order of the stack groups on the page
@@ -141,7 +143,7 @@ function Links({
   );
 }
 
-function ProjectDetails({ project, labels }: Props) {
+function ProjectDetails({ project, labels, locale }: Props) {
   const {
     slug,
     name,
@@ -181,7 +183,7 @@ function ProjectDetails({ project, labels }: Props) {
             </span>
           )}
         </div>
-        <TagList tags={tags} />
+        <TagList tags={tags} locale={locale} />
       </header>
 
       <div className="max-w-2xl space-y-6">
