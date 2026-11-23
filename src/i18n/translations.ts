@@ -2,7 +2,7 @@ import type { Locale } from "@/server/core/domain/locale-rules";
 
 const pt = {
   meta: {
-    name: "Anne S. Pinheiro Lima",
+    name: "Anne-48",
     description:
       "Portfólio de Anne S. Pinheiro Lima: projetos, side-quests e tecnologias.",
   },
@@ -115,7 +115,7 @@ type Translations = typeof pt;
 
 const en: Translations = {
   meta: {
-    name: "Anne S. Pinheiro Lima",
+    name: "Anne-48",
     description:
       "Anne S. Pinheiro Lima's portfolio: projects, side quests and tech.",
   },

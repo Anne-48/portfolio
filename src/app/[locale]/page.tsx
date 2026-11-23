@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { GITHUB, LINKEDIN } from "@/components/global/links";
 import { HighlightList } from "@/components/projects/HighlightList";
 import { Skills } from "@/components/skills/Skills";
-import { pageAlternates } from "@/i18n/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { projectRepository } from "@/server/container";
 import { isLocale } from "@/server/core/domain/locale-rules";
@@ -19,6 +20,36 @@ const HIGHLIGHTS = ["d48", "nativas"];
 
 // line that divides each section from the one before it
 const DIVIDER = "border-t border-white/15 pt-8";
+
+// who the site is about, for search engines
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Anne Szczypior Pinheiro Lima",
+  alternateName: "Anne48",
+  url: SITE_URL,
+  jobTitle: "Backend Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Curitiba",
+    addressRegion: "PR",
+    addressCountry: "BR",
+  },
+  sameAs: [GITHUB, LINKEDIN],
+  knowsAbout: [
+    "Software architecture",
+    "Databases",
+    "Security",
+    "TypeScript",
+    "DevOps",
+    "PHP",
+    "Laravel",
+    "PostgreSQL",
+    "MariaDB",
+    "Redis",
+    "Docker",
+  ],
+};
 
 async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -39,6 +70,7 @@ async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
+      <JsonLd data={PERSON} />
       <header className="space-y-6">
         <div className="space-y-1">
           <h1 className="h1 sm:text-4xl">{t.title}</h1>
