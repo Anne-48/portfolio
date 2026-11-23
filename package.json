@@ -15,7 +15,7 @@
     "check:tags": "bash scripts/check-tags.sh",
     "smoke": "bash scripts/smoke-urls.sh",
     "testcheck": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:envs && pnpm check:svgs && pnpm check:tags",
-    "build:host": "pnpm seed && next build"
+    "build:host": "pnpm seed && next build --webpack"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1175.0",
@@ -30,13 +30,14 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/node": "^22.20.5",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "postcss": "^8.5.33",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
