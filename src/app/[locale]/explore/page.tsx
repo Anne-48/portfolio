@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { TagFilter } from "@/components/tags/TagFilter";
+import { pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { exploreProjects, projectRepository } from "@/server/container";
 import { isLocale, type Locale } from "@/server/core/domain/locale-rules";

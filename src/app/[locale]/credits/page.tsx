@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CreditList } from "@/components/credits/CreditList";
+import { pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { isLocale } from "@/server/core/domain/locale-rules";
 

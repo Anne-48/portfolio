@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectRowByStatus } from "@/components/projects/ProjectRowByStatus";
+import { pageAlternates } from "@/i18n/seo";
 import { translations } from "@/i18n/translations";
 import { projectRepository } from "@/server/container";
 import { isLocale } from "@/server/core/domain/locale-rules";

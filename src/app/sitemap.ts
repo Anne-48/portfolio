@@ -14,9 +14,20 @@ function sitemap(): MetadataRoute.Sitemap {
       .map(slug => `/side-quests/${slug}`),
   ];
 
-  return LOCALES.flatMap(locale =>
-    pages.map(path => ({ url: `${SITE_URL}/${locale}${path}` })),
-  );
+  // one entry per page and locale, each one pointing to all of its versions
+  return pages.flatMap(path => {
+    const languages = {
+      ...Object.fromEntries(
+        LOCALES.map(locale => [locale, `${SITE_URL}/${locale}${path}`]),
+      ),
+      "x-default": `${SITE_URL}/pt${path}`,
+    };
+
+    return LOCALES.map(locale => ({
+      url: `${SITE_URL}/${locale}${path}`,
+      alternates: { languages },
+    }));
+  });
 }
 
 export default sitemap;
