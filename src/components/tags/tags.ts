@@ -1,5 +1,6 @@
 const ICON_TAGS = [
   "android",
+  "androidstudio",
   "angular",
   "ansible",
   "apachekafka",
@@ -104,6 +105,7 @@ type IconTag = (typeof ICON_TAGS)[number];
 
 const LABELS = {
   android: "Android",
+  androidstudio: "Android Studio",
   angular: "Angular",
   ansible: "Ansible",
   apachekafka: "Kafka",
