@@ -14,7 +14,7 @@ const SKILLS: { group: SkillGroup; tags: IconTag[] }[] = [
   },
   {
     group: "database",
-    tags: ["mariadb", "postgresql", "sqlite", "mongodb", "dynamodb"],
+    tags: ["mariadb", "postgresql", "sqlite", "dynamodb"],
   },
   {
     group: "infra",

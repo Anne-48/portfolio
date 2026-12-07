@@ -82,7 +82,7 @@ const pt = {
       "Estou em busca de trabalho como desenvolvedora backend. É onde me sinto mais confortável, mas gosto de construir o produto inteiro.",
       "Sou completamente apaixonada por resolver problemas de arquitetura e infraestrutura, principalmente quando envolve bancos de dados, segurança e deploy. Em contrapartida, não me empolgo tanto com design visual ¯\\_(ツ)_/¯",
       "EU também AMO documentar: escrever sobre o que estou aprendendo é a forma mais efetiva de entender de verdade com o que estou mexendo. Registrar como tudo foi planejado e montado, desde a decisão de arquitetura, passando pela infra e pelo CI/CD, até o SEO, é parte intrínseca do meu processo.",
-      "Este portfólio usa TypeScript com arquitetura hexagonal. Também estão nos planos estudos e projetos em Java com Spring Boot.",
+      "Este portfólio usa TypeScript com arquitetura hexagonal.",
     ],
   },
   contact: {
@@ -196,7 +196,7 @@ const en: Translations = {
       "I am looking for work as a backend developer. It is where I feel most at home, but I like building the whole product. ",
       "I am really passionate about solving architecture and infrastructure problems, especially when it involves databases, security and deployment. In contrast, I'm not that keen on visual design ¯\\_(ツ)_/¯",
       "I also LOVE documentation: writing about what I'm learning is the most effective way for me to truly understand what I'm working with. Recording how everything was planned, built and set up, from the architecture decisions, through infrastructure and CI/CD, to SEO, is an intrinsic part of my process.",
-      "This portfolio uses TypeScript with hexagonal architecture. Studies and projects in Java with Spring Boot are also planned.",
+      "This portfolio uses TypeScript with hexagonal architecture.",
     ],
   },
   contact: {
