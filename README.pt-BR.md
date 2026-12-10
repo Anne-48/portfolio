@@ -16,23 +16,23 @@ Portfólio pessoal, bilíngue (português e inglês). Live em [anne48.dev](https
 
 ## Arquitetura
 
-O backend segue o formato hexagonal (portas e adaptadores), então o núcleo não depende de nenhum banco ou serviço.
+O backend segue o formato hexagonal (portas e adaptadores).
 
 ```
+public/tags/         ícones SVG de tecnologias
+scripts/             checagens do projeto (envs, svgs, tags, smoke)
 src/
   app/[locale]/      páginas e rotas
   components/        UI, incluindo os ícones de tags (components/tags)
   i18n/              traduções e caminhos por idioma
-  proxy.ts           roteamento de idioma
   server/
+    adapters/        sqlite, mariadb, smtp, turnstile
     core/            domínio e casos de uso
     ports/           interfaces (projects, contact, analytics)
-    adapters/        sqlite, mariadb, smtp, turnstile
-    container.ts     liga os adaptadores às portas
+    container.ts     conecta os adaptadores às portas
     env.ts           validação das variáveis de ambiente
-public/tags/         ícones SVG das tecnologias
-scripts/             checagens do projeto (envs, svgs, tags, smoke)
-tests/               testes unitários
+  proxy.ts           roteamento de idioma
+tests/               testes
 ```
 
 ## Internacionalização

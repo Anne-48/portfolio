@@ -16,22 +16,22 @@ Personal portfolio, bilingual (Portuguese and English). Live at [anne48.dev](htt
 
 ## Architecture
 
-The backend follows a hexagonal (ports and adapters) layout, so the core does not depend on any database or service.
+The backend follows a hexagonal (ports and adapters) layout.
 
 ```
+public/tags/         SVG icons for technology tags
+scripts/             project checks (envs, svgs, tags, smoke)
 src/
   app/[locale]/      pages and routes
   components/        UI, including the tag icons (components/tags)
   i18n/              translations and locale paths
-  proxy.ts           locale routing
   server/
+    adapters/        sqlite, mariadb, smtp, turnstile
     core/            domain and use cases
     ports/           interfaces (projects, contact, analytics)
-    adapters/        sqlite, mariadb, smtp, turnstile
     container.ts     wires adapters to ports
     env.ts           environment validation
-public/tags/         SVG icons for technology tags
-scripts/             project checks (envs, svgs, tags, smoke)
+  proxy.ts           locale routing
 tests/               unit tests
 ```
 
