@@ -81,7 +81,7 @@ const pt = {
       "Sou estudante de Análise e Desenvolvimento de Sistemas na Faculdade Senac Portão, em Curitiba, com previsão de conclusão em julho de 2028.",
       "Estou em busca de trabalho como desenvolvedora backend. É onde me sinto mais confortável, mas gosto de construir o produto inteiro.",
       "Sou completamente apaixonada por resolver problemas de arquitetura e infraestrutura, principalmente quando envolve bancos de dados, segurança e deploy. Em contrapartida, não me empolgo tanto com design visual ¯\\_(ツ)_/¯",
-      "EU também AMO documentar: escrever sobre o que estou aprendendo é a forma mais efetiva de entender de verdade com o que estou mexendo. Registrar como tudo foi planejado e montado, desde a decisão de arquitetura, passando pela infra e pelo CI/CD, até o SEO, é parte intrínseca do meu processo.",
+      "Eu também AMO documentar: escrever sobre o que estou aprendendo é a forma mais efetiva de entender de verdade com o que estou mexendo. Registrar como tudo foi planejado e montado, desde a decisão de arquitetura, passando pela infra e pelo CI/CD, até o SEO, é parte intrínseca do meu processo.",
       "Este portfólio usa TypeScript com arquitetura hexagonal. Próximas linguagens que vou aprender serão Go e Rust",
     ],
   },
