@@ -1,0 +1,33 @@
+Copyright (c) 2026 Anne Szczypior Pinheiro Lima. All rights reserved.
+
+This repository is published for viewing and learning purposes only. It is
+source-available, not open source.
+
+You may:
+
+  - view and read the source code;
+  - clone the repository to your own machine for personal study;
+  - fork the repository on GitHub, as permitted by the GitHub Terms of Service.
+
+You may not, without prior written permission from the copyright holder:
+
+  - copy, modify, merge, translate or create derivative works of the code,
+    texts, images or any other content;
+  - publish, host, deploy or distribute the code or any derivative of it,
+    in whole or in part;
+  - sublicense, sell or use the code or content for commercial purposes;
+  - present the code or content as your own work.
+
+Excluded from this license: third-party logos, icons and trademarks (e.g. the
+files in public/tags) belong to their respective owners and are used only to
+identify the technologies. Their use is governed by their owners' terms, not
+by this license. Third-party dependencies keep their own licenses.
+
+To request permission, contact the author through the form at
+https://anne48.dev.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+USE OF THE SOFTWARE.
