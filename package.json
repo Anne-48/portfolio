@@ -18,11 +18,11 @@
     "build:host": "pnpm seed && next build --webpack"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1189.0",
-    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-dynamodb": "^3.1192.0",
+    "@aws-sdk/lib-dynamodb": "^3.1192.0",
     "@fontsource/ubuntu": "^5.3.1",
     "@fontsource/ubuntu-mono": "^5.3.1",
-    "mysql2": "^3.26.6",
+    "mysql2": "^3.27.0",
     "next": "16.4.6",
     "nodemailer": "^10.6.7",
     "react": "19.3.0",
@@ -33,7 +33,7 @@
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "^22.20.8",
     "@types/nodemailer": "^8.0.2",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
