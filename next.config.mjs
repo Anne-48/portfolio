@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "standalone",
   // 404 for urls that match no route, see src/app/global-not-found.tsx
   experimental: {
     globalNotFound: true,
