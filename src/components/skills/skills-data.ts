@@ -10,7 +10,7 @@ const SKILLS: { group: SkillGroup; tags: IconTag[] }[] = [
   },
   {
     group: "frameworks",
-    tags: ["nodejsicon", "hono", "nextjs", "laravel", "react"],
+    tags: ["nodejsicon", "laravel", "hono", "nextjs", "react"],
   },
   {
     group: "database",
@@ -18,7 +18,14 @@ const SKILLS: { group: SkillGroup; tags: IconTag[] }[] = [
   },
   {
     group: "infra",
-    tags: ["ubuntu", "dockercompose", "podman", "githubactions", "cloudflare"],
+    tags: [
+      "ubuntu",
+      "k3s",
+      "dockercompose",
+      "podman",
+      "githubactions",
+      "cloudflare",
+    ],
   },
   {
     group: "tools",

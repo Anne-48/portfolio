@@ -4,7 +4,7 @@ const pt = {
   meta: {
     name: "Anne-48",
     description:
-      "Portfólio de Anne S. Pinheiro Lima: projetos, side-quests e tecnologias.",
+      "Portfólio de Anne S. Pinheiro Lima: projetos de backend, DevOps e infraestrutura.",
   },
   nav: {
     home: "Início",
@@ -16,14 +16,14 @@ const pt = {
   },
   footer: {
     madeBy: "Feito por Anne S. Pinheiro Lima",
-    credits: "Crédito Ícones",
+    credits: "Créditos dos ícones",
   },
   home: {
     title: "Anne S. Pinheiro Lima",
-    subtitle: "Backend Developer & Systems Architecture Enthusiast",
+    subtitle: "Engenheira de Backend e DevOps",
     also: "Links:",
-    cta: "Fale Comigo!",
-    highlights: "Highlights",
+    cta: "Fale comigo!",
+    highlights: "Destaques",
   },
   skills: {
     title: "Tech Stack",
@@ -56,11 +56,11 @@ const pt = {
       database: "Database",
       infra: "Infra",
     },
-    highlights: "Highlights",
+    highlights: "Destaques",
     stack: "Stack",
     completed: "Concluído em",
-    live: "Checar online",
-    openLink: "Checar código",
+    live: "Ver online",
+    openLink: "Ver código",
   },
   explore: {
     title: "Explorar",
@@ -76,13 +76,13 @@ const pt = {
   about: {
     title: "Sobre",
     paragraphs: [
-      "Me chamo Anne Szczypior Pinheiro Lima, online eu utilizo a tag Anne48 ou Anne-48. Moro atualmente em Curitiba, Paraná.",
-      "Estou em transição de carreira para a área de TI desde o início de 2026, depois de mais de 10 anos trabalhando na área administrativa.",
-      "Sou estudante de Análise e Desenvolvimento de Sistemas na Faculdade Senac Portão, em Curitiba, com previsão de conclusão em julho de 2028.",
-      "Estou em busca de trabalho como desenvolvedora backend. É onde me sinto mais confortável, mas gosto de construir o produto inteiro.",
-      "Sou completamente apaixonada por resolver problemas de arquitetura e infraestrutura, principalmente quando envolve bancos de dados, segurança e deploy. Em contrapartida, não me empolgo tanto com design visual ¯\\_(ツ)_/¯",
-      "Eu também AMO documentar: escrever sobre o que estou aprendendo é a forma mais efetiva de entender de verdade com o que estou mexendo. Registrar como tudo foi planejado e montado, desde a decisão de arquitetura, passando pela infra e pelo CI/CD, até o SEO, é parte intrínseca do meu processo.",
-      "Este portfólio usa TypeScript com arquitetura hexagonal. Próximas linguagens que vou aprender serão Go e Rust",
+      "Me chamo Anne Szczypior Pinheiro Lima e moro em Curitiba, Paraná. Online, uso Anne48 ou Anne-48.",
+      "Busco trabalho em backend e DevOps. É onde me sinto mais confortável, mas gosto de construir o produto inteiro.",
+      "Sou apaixonada por resolver problemas de arquitetura e infraestrutura, principalmente quando envolvem bancos de dados, segurança e deploy. Já design visual não me empolga tanto ¯\\_(ツ)_/¯",
+      "Na prática, gerencio 6 VMs e um cluster Kubernetes (k3s) para os meus próprios projetos.",
+      "Também AMO documentar: escrever sobre o que estou aprendendo é a forma mais efetiva de entender de verdade. Registro como tudo foi planejado e montado, da arquitetura à infra, ao CI/CD e ao SEO.",
+      "Estou em transição para a área de TI desde o início de 2026, depois de mais de 10 anos na área administrativa. Estudo Análise e Desenvolvimento de Sistemas na Faculdade Senac Portão, com conclusão prevista para julho de 2028.",
+      "Este portfólio usa TypeScript com arquitetura hexagonal. As próximas linguagens que vou aprender são Go e Rust.",
     ],
   },
   contact: {
@@ -103,7 +103,7 @@ const pt = {
     },
   },
   credits: {
-    title: "Crédito Ícones",
+    title: "Créditos dos ícones",
     intro:
       "Alguns ícones das tecnologias que utilizei vêm de projetos abertos.",
     libraries: "Licenças das bibliotecas de ícones",
@@ -118,7 +118,7 @@ const en: Translations = {
   meta: {
     name: "Anne-48",
     description:
-      "Anne S. Pinheiro Lima's portfolio: projects, side quests and tech.",
+      "Anne S. Pinheiro Lima's portfolio: backend, DevOps and infrastructure projects.",
   },
   nav: {
     home: "Home",
@@ -130,13 +130,13 @@ const en: Translations = {
   },
   footer: {
     madeBy: "Made by Anne S. Pinheiro Lima",
-    credits: "Icon Credits",
+    credits: "Icon credits",
   },
   home: {
     title: "Anne S. Pinheiro Lima",
-    subtitle: "Backend Developer & Systems Architecture Enthusiast",
+    subtitle: "Backend & DevOps Engineer",
     also: "Links:",
-    cta: "Get in Touch!",
+    cta: "Get in touch!",
     highlights: "Highlights",
   },
   skills: {
@@ -173,8 +173,8 @@ const en: Translations = {
     highlights: "Highlights",
     stack: "Stack",
     completed: "Completed on",
-    live: "Check it live",
-    openLink: "Check the code",
+    live: "View live",
+    openLink: "View code",
   },
   explore: {
     title: "Explore",
@@ -190,13 +190,13 @@ const en: Translations = {
   about: {
     title: "About",
     paragraphs: [
-      "My name is Anne Szczypior Pinheiro Lima, and online I go by Anne48 or Anne-48. I currently live in Curitiba, Paraná, Brazil.",
-      "I have been transitioning into tech since early 2026, after more than 10 years working in administration.",
-      "I study Systems Analysis and Development at Faculdade Senac Portão in Curitiba, and I expect to graduate in July 2028.",
-      "I am looking for work as a backend developer. It is where I feel most at home, but I like building the whole product. ",
-      "I am really passionate about solving architecture and infrastructure problems, especially when it involves databases, security and deployment. In contrast, I'm not that keen on visual design ¯\\_(ツ)_/¯",
-      "I also LOVE documentation: writing about what I'm learning is the most effective way for me to truly understand what I'm working with. Recording how everything was planned, built and set up, from the architecture decisions, through infrastructure and CI/CD, to SEO, is an intrinsic part of my process.",
-      "This portfolio uses TypeScript with hexagonal architecture. The next languages I'm going to learn are Go and Rust",
+      "My name is Anne Szczypior Pinheiro Lima and I live in Curitiba, Paraná, Brazil. Online, I go by Anne48 or Anne-48.",
+      "I am looking for work in backend and DevOps. It is where I feel most at home, but I like building the whole product.",
+      "I am passionate about solving architecture and infrastructure problems, especially when they involve databases, security and deployment. Visual design, on the other hand, is not really my thing ¯\\_(ツ)_/¯",
+      "In practice, I manage 6 VMs and a Kubernetes (k3s) cluster for my own projects.",
+      "I also LOVE documentation: writing about what I'm learning is the most effective way for me to truly understand it. I record how everything was planned and built, from architecture to infrastructure, CI/CD and SEO.",
+      "I have been transitioning into tech since early 2026, after more than 10 years in administration. I study Systems Analysis and Development at Faculdade Senac Portão and expect to graduate in July 2028.",
+      "This portfolio uses TypeScript with hexagonal architecture. The next languages I'm going to learn are Go and Rust.",
     ],
   },
   contact: {
@@ -217,7 +217,7 @@ const en: Translations = {
     },
   },
   credits: {
-    title: "Icon Credits",
+    title: "Icon credits",
     intro: "Some of the technology icons that I used come from open projects.",
     libraries: "Icon library licenses",
     author: "Author",
