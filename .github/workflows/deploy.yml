@@ -1,4 +1,4 @@
-# seed from dynamodb, then image to ghcr; the k3s repo decides which tag runs
+# seed dynamodb, image to ghcr
 name: deploy
 
 on:
@@ -63,3 +63,22 @@ jobs:
           tags: ${{ env.IMAGE }}:${{ github.sha }}-${{ github.run_id }}
           build-args: |
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+
+  tag:
+    needs: image
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Send the tag to the k3s repo
+        env:
+          PROJECT_ID: ${{ secrets.GITLAB_PROJECT_ID }}
+          TRIGGER_TOKEN: ${{ secrets.GITLAB_TRIGGER_TOKEN }}
+          TAG: ${{ github.sha }}-${{ github.run_id }}
+        run: |
+          curl --silent --show-error --fail-with-body --max-time 60 --output response.json \
+            --form-string "token=$TRIGGER_TOKEN" \
+            --form-string "ref=main" \
+            --form-string "inputs[site]=anne48dev" \
+            --form-string "inputs[tag]=$TAG" \
+            "https://gitlab.com/api/v4/projects/$PROJECT_ID/trigger/pipeline" ||
+            { cat response.json; exit 1; }
