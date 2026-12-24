@@ -10,7 +10,7 @@ const SKILLS: { group: SkillGroup; tags: IconTag[] }[] = [
   },
   {
     group: "frameworks",
-    tags: ["nodejsicon", "expressjs", "nextjs", "laravel", "react"],
+    tags: ["nodejsicon", "hono", "nextjs", "laravel", "react"],
   },
   {
     group: "database",

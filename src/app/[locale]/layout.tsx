@@ -3,7 +3,6 @@ import "@fontsource/ubuntu-mono/latin-700.css";
 import "../globals.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import { Footer } from "@/components/global/footer/Footer";
 import { Header } from "@/components/global/header/Header";
 import { ScrollToTop } from "@/components/global/ScrollToTop";
@@ -54,7 +53,6 @@ async function RootLayout({ children, params }: LayoutProps) {
     <html lang={locale}>
       <body className="px-3 sm:px-6">
         <ScrollToTop />
-        <AnalyticsTracker />
         <div className="card-lines mx-auto my-4 max-w-3xl rounded-xl border border-white/8 bg-panel px-5 pt-4 pb-6 sm:my-6 sm:px-10 sm:pt-5 sm:pb-10">
           <Header locale={locale} />
           <main className="mt-12 space-y-8">{children}</main>

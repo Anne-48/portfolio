@@ -2,37 +2,24 @@
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { proxy } from "@/proxy";
-import { toVisitSource } from "@/server/core/domain/analytics-rules";
 
 const BASE = "http://localhost:3000";
 
 const call = (path: string) => proxy(new NextRequest(`${BASE}${path}`));
 const where = (response: Response) => response.headers.get("location");
 
-const SHORT_LINKS = [
-  ["/c", "curriculo"],
-  ["/g", "github"],
-  ["/i", "instagram"],
-  ["/l", "linkedin"],
-  ["/rm", "readme"],
-] as const;
+const SHORT_LINKS = ["/c", "/g", "/i", "/l", "/rm"];
 
 describe("proxy short links", () => {
-  it.each(SHORT_LINKS)("%s goes to the home with ref=%s", (path, source) => {
+  it.each(SHORT_LINKS)("%s goes to the home", path => {
     const response = call(path);
 
     expect(response.status).toBe(307);
-    expect(where(response)).toBe(`${BASE}/?ref=${source}`);
+    expect(where(response)).toBe(`${BASE}/`);
   });
 
-  it("every source is accepted as a visit source", () => {
-    for (const [, source] of SHORT_LINKS) {
-      expect(toVisitSource(source)).toBe(source);
-    }
-  });
-
-  it("drops any other query string of the short link", () => {
-    expect(where(call("/i?utm_source=x"))).toBe(`${BASE}/?ref=instagram`);
+  it("drops the query string of the short link", () => {
+    expect(where(call("/i?utm_source=x"))).toBe(`${BASE}/`);
   });
 
   it("only the exact path is a short link", () => {

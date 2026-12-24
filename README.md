@@ -9,7 +9,6 @@ Personal portfolio, bilingual (Portuguese and English). Live at [anne48.dev](htt
 - Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS v4
 - SQLite (`node:sqlite`) for the project catalog, seeded from DynamoDB
-- MariaDB for analytics
 - Nodemailer (contact form), Cloudflare Turnstile (anti-spam)
 - Vitest, ESLint, pnpm
 - Hosted on Hostinger (Node.js), DNS and edge on Cloudflare
@@ -26,9 +25,9 @@ src/
   components/        UI, including the tag icons (components/tags)
   i18n/              translations and locale paths
   server/
-    adapters/        sqlite, mariadb, smtp, turnstile
+    adapters/        sqlite, smtp, turnstile
     core/            domain and use cases
-    ports/           interfaces (projects, contact, analytics)
+    ports/           interfaces (projects, contact)
     container.ts     wires adapters to ports
     env.ts           environment validation
   proxy.ts           locale routing

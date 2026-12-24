@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { TagList } from "@/components/tags/TagList";
 import type {
   Project,
@@ -103,39 +102,36 @@ function showUrl(url: string) {
 }
 
 function Links({
-  slug,
   links,
   labels,
 }: {
-  slug: string;
   links: Project["links"];
   labels: Pick<Labels, "live" | "openLink">;
 }) {
   const items = [
-    { label: labels.live, url: links.live, link: "live" as const },
-    { label: labels.openLink, url: links.openLink, link: "repo" as const },
+    { label: labels.live, url: links.live },
+    { label: labels.openLink, url: links.openLink },
   ];
 
   if (!links.live && !links.openLink) return null;
 
   return (
     <ul className="space-y-2">
-      {items.map(({ label, url, link }) =>
+      {items.map(({ label, url }) =>
         url ? (
           <li
             key={label}
             className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-5"
           >
             <span className="label">{label}</span>
-            <TrackedLink
+            <a
               href={url}
-              event={{ type: "project", slug, link }}
               target="_blank"
               rel="noopener noreferrer"
               className="link break-all"
             >
               {showUrl(url)}
-            </TrackedLink>
+            </a>
           </li>
         ) : null,
       )}
@@ -145,7 +141,6 @@ function Links({
 
 function ProjectDetails({ project, labels, locale }: Props) {
   const {
-    slug,
     name,
     description,
     status,
@@ -188,7 +183,7 @@ function ProjectDetails({ project, labels, locale }: Props) {
 
       <div className="max-w-2xl space-y-6">
         <p>{description}</p>
-        <Links slug={slug} links={links} labels={labels} />
+        <Links links={links} labels={labels} />
       </div>
 
       <Highlights items={highlights} title={labels.highlights} />

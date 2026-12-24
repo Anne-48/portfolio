@@ -1,4 +1,4 @@
-import { TrackedLink } from "@/components/analytics/TrackedLink";
+import Link from "next/link";
 import { LABELS } from "@/components/tags/tags";
 import { localePath } from "@/i18n/paths";
 import { translations } from "@/i18n/translations";
@@ -23,9 +23,8 @@ function Skills({ locale }: SkillsProps) {
             {tags.map(tag => (
               <li key={tag}>
                 {/* each icon opens the explore page filtered by that tag */}
-                <TrackedLink
+                <Link
                   href={`${localePath(locale, "/explore")}?tags=${tag}`}
-                  event={{ type: "tag", tag, origin: "home_icon" }}
                   className="block rounded-lg p-1 transition-colors hover:bg-white/10"
                 >
                   {/* img instead of Image: no optimization needed */}
@@ -37,7 +36,7 @@ function Skills({ locale }: SkillsProps) {
                     width={28}
                     height={28}
                   />
-                </TrackedLink>
+                </Link>
               </li>
             ))}
           </ul>

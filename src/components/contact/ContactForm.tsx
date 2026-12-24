@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { trackLinkClick } from "@/app/[locale]/analytics/analytics";
 import { submitContact } from "@/app/[locale]/contact/contact";
 import type { Translations } from "@/i18n/translations";
 import type { ContactResult } from "@/server/core/use-cases/send-contact-message";
@@ -28,8 +27,6 @@ function ContactForm({ labels }: ContactFormProps) {
       if (outcome === "ok") {
         form.reset();
         setSent(true);
-        // only a sent message counts
-        trackLinkClick("contact_submit").catch(() => {});
       }
       // each captcha token works only once
       window.turnstile?.reset();

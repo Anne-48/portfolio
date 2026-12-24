@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { localePath } from "@/i18n/paths";
 import { translations } from "@/i18n/translations";
 import type { Locale } from "@/server/core/domain/locale-rules";
@@ -16,24 +15,22 @@ function Footer({ locale }: FooterProps) {
         <p>{t.madeBy}</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           <li>
-            <TrackedLink
+            <a
               href={GITHUB}
-              event={{ type: "link", target: "github" }}
               target="_blank"
               rel="noopener noreferrer"
             >
               GitHub
-            </TrackedLink>
+            </a>
           </li>
           <li>
-            <TrackedLink
+            <a
               href={LINKEDIN}
-              event={{ type: "link", target: "linkedin" }}
               target="_blank"
               rel="noopener noreferrer"
             >
               LinkedIn
-            </TrackedLink>
+            </a>
           </li>
           <li>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
