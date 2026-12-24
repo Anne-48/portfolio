@@ -25,6 +25,8 @@ function Skills({ locale }: SkillsProps) {
                 {/* each icon opens the explore page filtered by that tag */}
                 <Link
                   href={`${localePath(locale, "/explore")}?tags=${tag}`}
+                  rel="nofollow"
+                  prefetch={false}
                   className="block rounded-lg p-1 transition-colors hover:bg-white/10"
                 >
                   {/* img instead of Image: no optimization needed */}

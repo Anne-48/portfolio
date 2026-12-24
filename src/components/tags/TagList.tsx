@@ -19,6 +19,8 @@ function TagList({ tags, locale }: TagListProps) {
           {/* z-10 keeps the tag above the stretched link of a card, so it is clickable on its own */}
           <Link
             href={`${localePath(locale, "/explore")}?tags=${tag}`}
+            rel="nofollow"
+            prefetch={false}
             aria-label={LABELS[tag]}
             className="group relative z-10 block rounded-md"
           >

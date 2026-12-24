@@ -30,6 +30,10 @@ function ProjectRowByStatus({
   order = DEFAULT_ORDER,
 }: ProjectRowByStatusProps) {
   const labels = translations[locale].project.status;
+  // only the first group on the page is above the fold
+  const firstStatus = order.find(status =>
+    projects.some(project => project.status === status),
+  );
 
   return (
     <div className="space-y-12">
@@ -42,7 +46,11 @@ function ProjectRowByStatus({
         return (
           <section key={status} className="space-y-6">
             <h2 className="h2">{labels[status]}</h2>
-            <ProjectGrid projects={group} locale={locale} />
+            <ProjectGrid
+              projects={group}
+              locale={locale}
+              eagerCount={status === firstStatus ? 2 : 0}
+            />
           </section>
         );
       })}

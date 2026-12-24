@@ -8,12 +8,14 @@ import type { Project } from "@/server/core/domain/project-types";
 type ProjectCardProps = {
   project: Project;
   locale: Locale;
+  // above the fold: load the image right away, it is the LCP
+  eager?: boolean;
 };
 
 // url section of each kind of project
 const SECTION = { project: "projects", "side-quest": "side-quests" } as const;
 
-function ProjectCard({ project, locale }: ProjectCardProps) {
+function ProjectCard({ project, locale, eager = false }: ProjectCardProps) {
   const { slug, kind, name, short, image, tags } = project;
 
   return (
@@ -26,6 +28,8 @@ function ProjectCard({ project, locale }: ProjectCardProps) {
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : "auto"}
           />
         </div>
       )}

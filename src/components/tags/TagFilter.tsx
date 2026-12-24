@@ -21,6 +21,7 @@ type TagFilterProps = {
 const ACTIVE = "font-bold underline decoration-accent underline-offset-4";
 
 // every link of the filter is a plain url: ?tags=a,b&match=and&kind=project
+// they are nofollow and have no prefetch: next would request every visible one on each visit
 function exploreHref(
   locale: Locale,
   selected: string[],
@@ -53,6 +54,8 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
             scroll={false}
             key={option.label}
             href={exploreHref(locale, selected, match, option.value)}
+            rel="nofollow"
+            prefetch={false}
             aria-current={kind === option.value ? "true" : undefined}
             className={`py-1.5 ${kind === option.value ? ACTIVE : ""}`}
           >
@@ -76,6 +79,8 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
               <Link
                 scroll={false}
                 href={exploreHref(locale, next, match, kind)}
+                rel="nofollow"
+                prefetch={false}
                 aria-current={isSelected ? "true" : undefined}
                 aria-label={`${LABELS[tag]} (${total})`}
                 className={`relative flex size-10 items-center justify-center rounded-md border text-sm transition-colors sm:size-auto sm:justify-start sm:gap-2 sm:px-3 sm:py-1.5 ${
@@ -119,6 +124,8 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
           <Link
             scroll={false}
             href={exploreHref(locale, selected, "or", kind)}
+            rel="nofollow"
+            prefetch={false}
             aria-current={match === "or" ? "true" : undefined}
             className={`py-1.5 ${match === "or" ? ACTIVE : ""}`}
           >
@@ -127,6 +134,8 @@ function TagFilter({ locale, tags, selected, match, kind }: TagFilterProps) {
           <Link
             scroll={false}
             href={exploreHref(locale, selected, "and", kind)}
+            rel="nofollow"
+            prefetch={false}
             aria-current={match === "and" ? "true" : undefined}
             className={`py-1.5 ${match === "and" ? ACTIVE : ""}`}
           >
