@@ -1,19 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { localePath } from "@/i18n/paths";
 import { DEFAULT_LOCALE, isLocale } from "@/server/core/domain/locale-rules";
-
-// short links for the profiles, cloudflare counts each one by its path
-const SHORT_LINKS = new Set(["/c", "/g", "/i", "/l", "/rm"]);
 
 function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
-  if (SHORT_LINKS.has(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = localePath(DEFAULT_LOCALE);
-    url.search = "";
-    return NextResponse.redirect(url);
-  }
 
   const first = pathname.split("/")[1];
 

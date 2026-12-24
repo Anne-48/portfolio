@@ -73,13 +73,6 @@ check_redirect /pt/about /about
 check_redirect /pt/projects/$PROJECT_SLUG /projects/$PROJECT_SLUG
 check_redirect "/pt/explore?tags=go" "/explore?tags=go"
 
-# short links of the profiles, each one counts a visit source
-check_redirect /c "/?ref=curriculo"
-check_redirect /g "/?ref=github"
-check_redirect /i "/?ref=instagram"
-check_redirect /l "/?ref=linkedin"
-check_redirect /rm "/?ref=readme"
-
 # static files must not go through the locale redirect
 check 200 /tags/go.svg
 check 200 /apple-icon.png

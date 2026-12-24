@@ -8,27 +8,6 @@ const BASE = "http://localhost:3000";
 const call = (path: string) => proxy(new NextRequest(`${BASE}${path}`));
 const where = (response: Response) => response.headers.get("location");
 
-const SHORT_LINKS = ["/c", "/g", "/i", "/l", "/rm"];
-
-describe("proxy short links", () => {
-  it.each(SHORT_LINKS)("%s goes to the home", path => {
-    const response = call(path);
-
-    expect(response.status).toBe(307);
-    expect(where(response)).toBe(`${BASE}/`);
-  });
-
-  it("drops the query string of the short link", () => {
-    expect(where(call("/i?utm_source=x"))).toBe(`${BASE}/`);
-  });
-
-  it("only the exact path is a short link", () => {
-    // not a redirect, the page is just rendered in the default locale
-    expect(call("/instagram").status).toBe(200);
-    expect(call("/i/extra").status).toBe(200);
-  });
-});
-
 // where the request is really served, set by a rewrite
 const rewritten = (response: Response) =>
   response.headers.get("x-middleware-rewrite");
