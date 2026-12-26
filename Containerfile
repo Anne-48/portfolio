@@ -8,6 +8,7 @@ COPY . .
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
 RUN test -n "$NEXT_PUBLIC_TURNSTILE_SITE_KEY" && test -f data/portfolio.db && pnpm build
 FROM docker.io/library/node:22.24.0-bookworm-slim
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=build --chown=node:node /app/.next/standalone ./
