@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/global/footer/Footer";
 import { Header } from "@/components/global/header/Header";
+import { RealUserMonitoring } from "@/components/global/RealUserMonitoring";
 import { ScrollToTop } from "@/components/global/ScrollToTop";
 import { translations } from "@/i18n/translations";
 import { SITE_URL } from "@/i18n/seo";
@@ -52,6 +53,7 @@ async function RootLayout({ children, params }: LayoutProps) {
   return (
     <html lang={locale}>
       <body className="px-3 sm:px-6">
+        <RealUserMonitoring />
         <ScrollToTop />
         <div className="card-lines mx-auto my-4 max-w-3xl rounded-xl border border-white/8 bg-panel px-5 pt-4 pb-6 sm:my-6 sm:px-10 sm:pt-5 sm:pb-10">
           <Header locale={locale} />
